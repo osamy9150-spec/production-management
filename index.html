@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>نظام إدارة النتائج</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
+</head>
+<body>
+  <div class="container py-4">
+    <header class="text-center mb-4">
+      <h1 class="h3 fw-bold">🎓 نظام إدارة النتائج</h1>
+      <p class="text-muted mb-0">أضف الطلاب وفعّل لجنة الرأفة</p>
+    </header>
+
+    <div class="row g-4">
+      <!-- نموذج الإدخال -->
+      <section class="col-lg-5">
+        <div class="card shadow-sm">
+          <div class="card-header fw-bold">بيانات الطالب</div>
+          <div class="card-body">
+            <div class="mb-3">
+              <label for="studentName" class="form-label">اسم الطالب</label>
+              <input type="text" id="studentName" class="form-control" placeholder="مثال: عمر سامي">
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-12 col-sm-4">
+                <label for="grade1" class="form-label">المادة 1</label>
+                <input type="number" id="grade1" class="form-control" min="0" max="100">
+              </div>
+              <div class="col-12 col-sm-4">
+                <label for="grade2" class="form-label">المادة 2</label>
+                <input type="number" id="grade2" class="form-control" min="0" max="100">
+              </div>
+              <div class="col-12 col-sm-4">
+                <label for="grade3" class="form-label">المادة 3</label>
+                <input type="number" id="grade3" class="form-control" min="0" max="100">
+              </div>
+            </div>
+            <div class="mb-3">
+              <label for="attendance" class="form-label">نسبة الحضور (%)</label>
+              <input type="number" id="attendance" class="form-control" min="0" max="100">
+            </div>
+
+            <!-- صندوق الأخطاء -->
+            <div id="errorBox" class="error-box mb-3" role="alert"></div>
+
+            <div class="d-grid gap-2">
+              <button id="addBtn" class="btn btn-primary">إضافة طالب</button>
+              <button id="mercyBtn" class="btn btn-warning">تفعيل لجنة الرأفة</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- مناطق العرض -->
+      <section class="col-lg-7">
+        <div class="card shadow-sm mb-4">
+          <div class="card-header fw-bold">قائمة الطلاب</div>
+          <div class="card-body">
+            <div id="studentsBox" class="text-muted">لم تتم إضافة أي طالب بعد.</div>
+          </div>
+        </div>
+
+        <div class="card shadow-sm">
+          <div class="card-header fw-bold">التقرير النهائي للجنة الرأفة</div>
+          <div class="card-body">
+            <div id="reportBox" class="text-muted">اضغط "تفعيل لجنة الرأفة" لعرض التقرير.</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
